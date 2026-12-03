@@ -1,3 +1,5 @@
+## Chosen Challenge Vertical
+AI-Powered Career OS: From Career Confusion to Career Clarity
 # CareerOS: Your Future. Decoded. Your Career. Designed.
 
 ## Project Links
