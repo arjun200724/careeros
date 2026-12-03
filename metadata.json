@@ -1,0 +1,6 @@
+{
+  "name": "CareerOS",
+  "description": "Your Future. Decoded. Your Career. Designed. AI-powered career intelligence platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
