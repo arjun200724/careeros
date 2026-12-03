@@ -6,7 +6,7 @@
 
 ---
 
-## Hackathon Problem Statement
+
 **AI-Powered Career OS: From Career Confusion to Career Clarity.**
 Many college and high school students face overwhelming career confusion — unsure which career path to choose, how to build proven skills, or which hackathons and internships to pursue. CareerOS connects confusion to clarity through a unified AI-powered platform.
 
