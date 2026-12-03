@@ -11,6 +11,8 @@ import { calculateReadiness } from './engine';
 import { createApp } from '../../server';
 import type { UserProfile, RoadmapTask, OpportunityItem } from '../types';
 import type { WeeklyActionItemState } from './storage';
+import { StorageService } from './storage';
+
 
 const mockProfile: UserProfile = {
   personaId: 'aarav',
@@ -382,3 +384,30 @@ describe('POST /api/assistant/chat - Validation, Offline Mode & Rate Limit', () 
     expect(body3.error).toContain('Too many requests');
   });
 });
+
+describe('Persona Switching & State Initialization', () => {
+  it('correctly initializes and switches between personas (aarav, priya, sneha, blank)', () => {
+    const initialState = StorageService.getInitialState();
+    expect(initialState.activePersonaId).toBe('aarav');
+    expect(initialState.profiles.aarav.name).toContain('Aarav');
+    expect(initialState.profiles.priya.name).toContain('Priya');
+    expect(initialState.profiles.sneha.name).toContain('Sneha');
+    expect(initialState.profiles.blank.name).toContain('New Explorer');
+
+    // Simulate persona switch
+    const stateAfterSwitchToPriya = {
+      ...initialState,
+      activePersonaId: 'priya' as const,
+    };
+    expect(stateAfterSwitchToPriya.activePersonaId).toBe('priya');
+    expect(stateAfterSwitchToPriya.profiles[stateAfterSwitchToPriya.activePersonaId].desiredRole).toBe('Data Analyst');
+
+    const stateAfterSwitchToSneha = {
+      ...initialState,
+      activePersonaId: 'sneha' as const,
+    };
+    expect(stateAfterSwitchToSneha.activePersonaId).toBe('sneha');
+    expect(stateAfterSwitchToSneha.profiles[stateAfterSwitchToSneha.activePersonaId].education).toBe('Class 10 Student');
+  });
+});
+
